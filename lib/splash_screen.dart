@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_admin/core/config/app_brand.dart';
 import 'package:flutter/material.dart';
 import 'core/di/app_dependencies.dart';
 import 'core/navigation/fade_route.dart';
@@ -73,7 +74,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
                 const SizedBox(height: 24),
                 const Text(
-                  'Romeu Lanches',
+                  AppBrand.product,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 32,
@@ -83,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Seu lanche favorito, aqui.',
+                  'por ${AppBrand.company}',
                   style: TextStyle(color: Colors.white70, fontSize: 15),
                 ),
               ],

@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_admin/core/config/app_brand.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:romeu_lanches_admin/features/login/view/login_controller.dart';
@@ -114,10 +115,7 @@ class _LoginViewState extends State<LoginView> {
           const SizedBox(height: 6),
           Text(
             'Entre para gerenciar os pedidos da noite.',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 13,
-              color: _mutedText,
-            ),
+            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: _mutedText),
           ),
           const SizedBox(height: 32),
           SignalBuilder(
@@ -164,7 +162,7 @@ class _LoginViewState extends State<LoginView> {
             autofocus: widget.controller.savedLogin.value == null,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
-            decoration: _fieldDecoration(hint: 'admin@romeu.com'),
+            decoration: _fieldDecoration(hint: 'voce@sualoja.com.br'),
             style: GoogleFonts.plusJakartaSans(fontSize: 14),
             validator: (value) {
               final email = value?.trim() ?? '';
@@ -465,7 +463,7 @@ class _BrandPanel extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               Text(
-                'Romeu Lanches',
+                AppBrand.product,
                 style: GoogleFonts.bricolageGrotesque(
                   fontSize: 34,
                   fontWeight: FontWeight.w800,
@@ -483,11 +481,20 @@ class _BrandPanel extends StatelessWidget {
                 ),
               ),
               Text(
-                'Pedidos, cardápio e faturamento num lugar só.',
+                AppBrand.tagline,
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   color: const Color(0xFFC9A88B),
                   height: 1.5,
+                ),
+              ),
+              const SizedBox(height: 28),
+              Text(
+                'por ${AppBrand.company}',
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: 0.55),
+                  letterSpacing: 0.4,
                 ),
               ),
             ],
@@ -518,7 +525,7 @@ class _BrandMark extends StatelessWidget {
           ),
           alignment: Alignment.center,
           child: Text(
-            'R',
+            AppBrand.product[0],
             style: GoogleFonts.bricolageGrotesque(
               color: Colors.white,
               fontWeight: FontWeight.bold,
@@ -532,7 +539,7 @@ class _BrandMark extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Romeu',
+              AppBrand.product,
               style: GoogleFonts.bricolageGrotesque(
                 color: const Color(0xFF2A1F17),
                 fontWeight: FontWeight.w700,

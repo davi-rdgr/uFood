@@ -1,6 +1,7 @@
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:romeu_lanches_admin/core/config/app_brand.dart';
 import 'package:romeu_lanches_admin/core/printing/esc_pos_document.dart';
 import 'package:romeu_lanches_admin/core/printing/order_ticket.dart';
 import 'package:romeu_lanches_admin/core/printing/printer_settings.dart';
@@ -43,7 +44,7 @@ class TicketPrinter {
     doc.bold(true);
     doc.text('TESTE DE IMPRESSAO');
     doc.bold(false);
-    doc.text('Romeu Lanches');
+    doc.text(AppBrand.product);
     doc.align(EscPosAlign.left);
 
     doc.rule('=');

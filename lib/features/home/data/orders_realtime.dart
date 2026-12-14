@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
+import 'package:romeu_lanches_admin/core/auth/jwt_claims.dart';
 import 'package:romeu_lanches_admin/core/config/app_environment.dart';
 import 'package:romeu_lanches_admin/models/order.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -21,13 +22,27 @@ enum RealtimeStatus {
   const RealtimeStatus(this.label);
 }
 
-/// Canal STOMP de `/topic/admin/pedidos`.
+/// Canal STOMP dos pedidos da loja do admin logado.
+///
+/// O canal é por loja: `/topic/loja/{lojaId}/admin/pedidos`, com o `lojaId`
+/// tirado do token. Token antigo, sem loja, cai no canal legado
+/// `/topic/admin/pedidos`, que o backend só libera para a loja padrão (Romeu).
+/// Assinar o canal errado faz o backend recusar e derrubar a conexão — era
+/// isso que deixava o painel de outra loja preso em "Reconectando".
 ///
 /// O broker é in-memory e não tem replay: tudo que for emitido enquanto a
 /// conexão estiver caída se perde para sempre. Por isso toda reconexão dispara
 /// [onResync] antes de o painel voltar a confiar nos eventos.
 class OrdersRealtime {
-  static const _topic = '/topic/admin/pedidos';
+  static const _legacyTopic = '/topic/admin/pedidos';
+
+  /// Canal de pedidos para o admin dono deste [token].
+  static String topicFor(String token) {
+    final storeId = jwtStoreId(token);
+    return storeId == null
+        ? _legacyTopic
+        : '/topic/loja/$storeId/admin/pedidos';
+  }
 
   final AuthSession _session;
 
@@ -44,6 +59,7 @@ class OrdersRealtime {
   Future<void> Function()? onResync;
 
   StompClient? _client;
+  String _topic = _legacyTopic;
   bool _connectedBefore = false;
 
   void start() {
@@ -53,6 +69,7 @@ class OrdersRealtime {
     if (token == null) return;
 
     status.value = RealtimeStatus.connecting;
+    _topic = topicFor(token);
 
     _client = StompClient(
       config: StompConfig.sockJS(

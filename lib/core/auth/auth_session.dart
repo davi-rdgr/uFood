@@ -10,6 +10,16 @@ class AuthSession {
   final token = signal<String?>(null);
   final adminName = signal<String?>(null);
 
+  /// Nome da loja do admin (`GET /public/loja/identidade`), carregado ao abrir
+  /// o painel. `null` enquanto não chegou.
+  final storeName = signal<String?>(null);
+
+  /// Inicial da loja para o logo e o avatar. `·` enquanto o nome não chegou.
+  late final storeInitial = computed(() {
+    final name = (storeName.value ?? '').trim();
+    return name.isEmpty ? '·' : name[0].toUpperCase();
+  });
+
   late final isAuthenticated = computed(() => token.value != null);
 
   /// Header pronto para as chamadas autenticadas; vazio quando não há sessão.
@@ -26,11 +36,14 @@ class AuthSession {
   void clear() {
     token.value = null;
     adminName.value = null;
+    storeName.value = null;
   }
 
   void dispose() {
     token.dispose();
     adminName.dispose();
+    storeName.dispose();
+    storeInitial.dispose();
     isAuthenticated.dispose();
   }
 }

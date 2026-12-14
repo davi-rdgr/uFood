@@ -61,19 +61,8 @@ class _HeaderState extends State<Header> {
     return '$hour:$minute';
   }
 
-  /// Até duas iniciais do nome que veio no login.
-  String _initialsOf(String? name) {
-    final words = (name ?? '').trim().split(RegExp(r'\s+'))
-      ..removeWhere((w) => w.isEmpty);
-    if (words.isEmpty) return 'RL';
-    return words
-        .take(2)
-        .map((w) => w[0].toUpperCase())
-        .join();
-  }
-
-  /// "Sair" fica escondido no menu do avatar e ainda pede confirmação: sair
-  /// apaga o token salvo e obriga a digitar a senha na próxima vez.
+  /// "Sair" pede confirmação: sair apaga o token salvo e obriga a digitar a
+  /// senha na próxima vez.
   Future<void> _confirmLogout() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -163,36 +152,13 @@ class _HeaderState extends State<Header> {
                 const SizedBox(width: 15),
                 SignalBuilder(
                   builder: (context) {
-                    final name = deps.session.adminName.value;
-                    return PopupMenuButton<String>(
-                      onSelected: (_) => _confirmLogout(),
-                      tooltip: name ?? 'Sessão do administrador',
-                      offset: const Offset(0, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      itemBuilder: (context) => [
-                        PopupMenuItem<String>(
-                          value: 'logout',
-                          child: Row(
-                            children: [
-                              const Icon(
-                                Icons.logout,
-                                size: 17,
-                                color: Color(0XFF998875),
-                              ),
-                              const SizedBox(width: 10),
-                              Text(
-                                'Sair',
-                                style: GoogleFonts.plusJakartaSans(
-                                  fontSize: 13,
-                                  color: const Color(0XFF2A1F17),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                    final store = deps.session.storeName.value;
+                    final admin = deps.session.adminName.value;
+                    return Tooltip(
+                      message: [
+                        ?store,
+                        if (admin != null && admin.isNotEmpty) 'Admin: $admin',
+                      ].join('\n'),
                       child: Container(
                         height: 42,
                         width: 42,
@@ -204,16 +170,40 @@ class _HeaderState extends State<Header> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          _initialsOf(name),
+                          deps.session.storeInitial.value,
                           style: GoogleFonts.plusJakartaSans(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800,
                             color: const Color(0XFFFFFFFF),
                           ),
                         ),
                       ),
                     );
                   },
+                ),
+                const SizedBox(width: 12),
+                // Sair à vista, não escondido atrás do avatar.
+                OutlinedButton.icon(
+                  onPressed: _confirmLogout,
+                  icon: const Icon(Icons.logout_rounded, size: 17),
+                  label: Text(
+                    'Sair',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0XFF2A1F17),
+                    side: const BorderSide(color: Color(0XFFE2D9CF)),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
                 ),
               ],
             ),

@@ -7,6 +7,12 @@ class StoreService {
 
   const StoreService(this._api);
 
+  /// Nome da loja do admin logado. O backend descobre a loja pelo token.
+  Future<String> loadStoreName() async {
+    final json = await _api.get('/public/loja/identidade');
+    return (json as Map<String, dynamic>)['nome'] as String;
+  }
+
   Future<StoreConfig> loadConfig() async {
     final json = await _api.get('/admin/config');
     return StoreConfig.fromJson(json as Map<String, dynamic>);

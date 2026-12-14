@@ -35,7 +35,10 @@ class AppDependencies {
   /// [printerSettings] e [newOrderAlert] chegam prontos porque abrir a box do
   /// Hive e carregar o WAV são assíncronos e este construtor não é — `main`
   /// abre os dois antes de montar as dependências.
-  AppDependencies(PrinterSettings printerSettings, NewOrderAlert newOrderAlert) {
+  AppDependencies(
+    PrinterSettings printerSettings,
+    NewOrderAlert newOrderAlert,
+  ) {
     session = AuthSession();
     savedSession = SavedSession();
     apiClient = ApiClient(session);
@@ -73,6 +76,17 @@ class AppDependencies {
         homeFullDependencies.home.activeOrders.value,
       );
     });
+  }
+
+  /// Carrega o nome da loja para o logo e o avatar. Falha não bloqueia nada:
+  /// o painel funciona sem o nome e tenta de novo na próxima abertura.
+  Future<void> loadStoreIdentity() async {
+    try {
+      session.storeName.value = await shopFullDependencies.storeService
+          .loadStoreName();
+    } catch (_) {
+      // Backend sem o endpoint (versão antiga) ou rede fora: fica sem nome.
+    }
   }
 
   /// "Sair" do menu do avatar e 401 em chamada autenticada caem aqui: fecha a

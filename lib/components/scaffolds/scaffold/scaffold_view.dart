@@ -1,4 +1,5 @@
 import 'package:romeu_lanches_admin/components/scaffolds/scaffold/scaffold_controller.dart';
+import 'package:romeu_lanches_admin/core/di/app_dependencies.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -122,7 +123,7 @@ class _Sidebar extends SignalWidget {
               ),
               alignment: Alignment.center,
               child: Text(
-                'R',
+                deps.session.storeInitial.value,
                 style: GoogleFonts.bricolageGrotesque(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -132,27 +133,32 @@ class _Sidebar extends SignalWidget {
               ),
             ),
             const SizedBox(width: 10),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Romeu',
-                  style: GoogleFonts.bricolageGrotesque(
-                    color: const Color(0xFFFFB627),
-                    fontWeight: FontWeight.w700,
-                    fontSize: 17,
-                    fontStyle: FontStyle.italic,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    // Nome da loja do admin; vazio só no instante em que carrega.
+                    deps.session.storeName.value ?? '',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.bricolageGrotesque(
+                      color: const Color(0xFFFFB627),
+                      fontWeight: FontWeight.w700,
+                      fontSize: 17,
+                      fontStyle: FontStyle.italic,
+                    ),
                   ),
-                ),
-                Text(
-                  'ADMIN',
-                  style: GoogleFonts.plusJakartaSans(
-                    color: const Color(0xFFC9A88B),
-                    fontSize: 11,
-                    letterSpacing: 2.0,
+                  Text(
+                    'ADMIN',
+                    style: GoogleFonts.plusJakartaSans(
+                      color: const Color(0xFFC9A88B),
+                      fontSize: 11,
+                      letterSpacing: 2.0,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
@@ -237,7 +243,9 @@ class _Sidebar extends SignalWidget {
     final statusColor = !isKnown
         ? const Color(0xFF8A7C71)
         : (isOpen ? const Color(0xFF36D17A) : const Color(0xFFE07A6B));
-    final statusLabel = !isKnown ? 'Carregando…' : (isOpen ? 'Aberta' : 'Fechada');
+    final statusLabel = !isKnown
+        ? 'Carregando…'
+        : (isOpen ? 'Aberta' : 'Fechada');
 
     return Container(
       decoration: BoxDecoration(

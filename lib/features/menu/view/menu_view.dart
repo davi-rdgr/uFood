@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_admin/components/layout/fit_width.dart';
 import 'package:romeu_lanches_admin/components/header/header.dart';
 import 'package:romeu_lanches_admin/core/format/currency.dart';
 import 'package:romeu_lanches_admin/features/menu/components/menu_form_dialogs.dart';
@@ -149,65 +150,60 @@ class _MenuViewState extends State<MenuView> {
           onNew: _newCategory,
         ),
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
-            child: Align(
-              alignment: Alignment.topLeft,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1248),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (selected != null) ...[
-                      _ItemsCard(
-                        category: selected,
-                        products: _controller.visibleProducts.value,
-                        isPending: _controller.isPending,
-                        onToggleAvailable: (p) async => _report(
-                          await _controller.toggleProductAvailable(p),
-                        ),
-                        onSavePrice: (p, price) async => _report(
-                          await _controller.saveProduct(
-                            p.copyWith(price: price),
-                          ),
-                        ),
-                        onEdit: _editProduct,
-                        onNew: () => _newProduct(selected.id),
-                        onEditCategory: () => _editCategory(selected),
-                        onToggleActive: () async => _report(
-                          await _controller.toggleCategoryActive(selected),
-                        ),
-                        canMoveBack: selectedIndex > 0,
-                        canMoveForward: selectedIndex >= 0 &&
-                            selectedIndex < categories.length - 1,
-                        onMove: (forward) async => _report(
-                          await _controller.moveCategory(
-                            selected,
-                            forward: forward,
-                          ),
+          child: FitWidth(
+            minWidth: _minPageWidth,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(32, 0, 32, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (selected != null) ...[
+                    _ItemsCard(
+                      category: selected,
+                      products: _controller.visibleProducts.value,
+                      isPending: _controller.isPending,
+                      onToggleAvailable: (p) async =>
+                          _report(await _controller.toggleProductAvailable(p)),
+                      onSavePrice: (p, price) async => _report(
+                        await _controller.saveProduct(p.copyWith(price: price)),
+                      ),
+                      onEdit: _editProduct,
+                      onNew: () => _newProduct(selected.id),
+                      onEditCategory: () => _editCategory(selected),
+                      onToggleActive: () async => _report(
+                        await _controller.toggleCategoryActive(selected),
+                      ),
+                      canMoveBack: selectedIndex > 0,
+                      canMoveForward:
+                          selectedIndex >= 0 &&
+                          selectedIndex < categories.length - 1,
+                      onMove: (forward) async => _report(
+                        await _controller.moveCategory(
+                          selected,
+                          forward: forward,
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      _AdditionsCard(
-                        categoryName: selected.name,
-                        additions: _controller.additions.value,
-                        linkedIds: _controller.linkedAdditionIds.value,
-                        isPending: _controller.isPending,
-                        onToggleLink: (a) async =>
-                            _report(await _controller.toggleAdditionLink(a)),
-                        onToggleActive: (a) async =>
-                            _report(await _controller.toggleAdditionActive(a)),
-                        onSavePrice: (a, price) async => _report(
-                          await _controller.saveAddition(
-                            a.copyWith(price: price),
-                          ),
+                    ),
+                    const SizedBox(height: 16),
+                    _AdditionsCard(
+                      categoryName: selected.name,
+                      additions: _controller.additions.value,
+                      linkedIds: _controller.linkedAdditionIds.value,
+                      isPending: _controller.isPending,
+                      onToggleLink: (a) async =>
+                          _report(await _controller.toggleAdditionLink(a)),
+                      onToggleActive: (a) async =>
+                          _report(await _controller.toggleAdditionActive(a)),
+                      onSavePrice: (a, price) async => _report(
+                        await _controller.saveAddition(
+                          a.copyWith(price: price),
                         ),
-                        onEdit: _editAddition,
-                        onNew: _newAddition,
                       ),
-                    ],
+                      onEdit: _editAddition,
+                      onNew: _newAddition,
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
           ),
@@ -216,6 +212,10 @@ class _MenuViewState extends State<MenuView> {
     );
   }
 }
+
+/// Abaixo disso a tabela de itens aperta o nome; a página passa a rolar
+/// na horizontal.
+const double _minPageWidth = 820;
 
 // ─── Abas de categoria ────────────────────────────────────────────────────────
 
@@ -855,8 +855,10 @@ class _AdditionsCard extends StatelessWidget {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              // Mais colunas conforme a largura: 2 numa janela comum, até 4
+              // numa tela larga.
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 420,
                 mainAxisExtent: 58,
                 mainAxisSpacing: 10,
                 crossAxisSpacing: 10,

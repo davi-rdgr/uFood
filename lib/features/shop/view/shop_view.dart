@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_admin/components/layout/fit_width.dart';
 import 'package:romeu_lanches_admin/components/header/header.dart';
 import 'package:romeu_lanches_admin/core/format/currency.dart';
 import 'package:romeu_lanches_admin/core/printing/paper_width.dart';
@@ -43,7 +44,10 @@ class _ShopViewState extends State<ShopView> {
     if (message == null || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: GoogleFonts.plusJakartaSans(fontSize: 13)),
+        content: Text(
+          message,
+          style: GoogleFonts.plusJakartaSans(fontSize: 13),
+        ),
         backgroundColor: _darkBrown,
         behavior: SnackBarBehavior.floating,
         width: 420,
@@ -88,7 +92,8 @@ class _ShopViewState extends State<ShopView> {
     }
     if (config == null) {
       return _ErrorState(
-        message: _controller.loadError.value ??
+        message:
+            _controller.loadError.value ??
             'Não foi possível carregar a configuração da loja.',
         onRetry: _controller.load,
       );
@@ -96,50 +101,47 @@ class _ShopViewState extends State<ShopView> {
 
     final isSaving = _controller.isSavingConfig.value;
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1248),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: _OperatingHoursCard(
-                  hours: _controller.hours.value,
-                  savingWeekday: _controller.savingWeekday.value,
-                  onSave: _saveHours,
-                ),
+    return FitWidth(
+      minWidth: 780,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _OperatingHoursCard(
+                hours: _controller.hours.value,
+                savingWeekday: _controller.savingWeekday.value,
+                onSave: _saveHours,
               ),
-              const SizedBox(width: 16),
-              SizedBox(
-                width: 264,
-                child: Column(
-                  children: [
-                    _StoreStatusCard(controller: _controller),
-                    const SizedBox(height: 16),
-                    _DeliveryCard(
-                      config: config,
-                      isSaving: isSaving,
-                      onSave: _saveConfig,
-                    ),
-                    const SizedBox(height: 16),
-                    _PaymentCard(
-                      config: config,
-                      isSaving: isSaving,
-                      onSave: _saveConfig,
-                    ),
-                    const SizedBox(height: 16),
-                    _PrinterCard(
-                      controller: _controller,
-                      onTestPrint: _testPrint,
-                    ),
-                  ],
-                ),
+            ),
+            const SizedBox(width: 16),
+            SizedBox(
+              width: 264,
+              child: Column(
+                children: [
+                  _StoreStatusCard(controller: _controller),
+                  const SizedBox(height: 16),
+                  _DeliveryCard(
+                    config: config,
+                    isSaving: isSaving,
+                    onSave: _saveConfig,
+                  ),
+                  const SizedBox(height: 16),
+                  _PaymentCard(
+                    config: config,
+                    isSaving: isSaving,
+                    onSave: _saveConfig,
+                  ),
+                  const SizedBox(height: 16),
+                  _PrinterCard(
+                    controller: _controller,
+                    onTestPrint: _testPrint,
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -806,9 +808,11 @@ class _PaymentCard extends StatelessWidget {
   /// Desligar a última forma deixaria o cliente sem como pagar: todo
   /// `POST /app/pedidos` passaria a voltar 400.
   bool get _isLastEnabled =>
-      [config.acceptsPix, config.acceptsCard, config.acceptsCash]
-          .where((enabled) => enabled)
-          .length ==
+      [
+        config.acceptsPix,
+        config.acceptsCard,
+        config.acceptsCash,
+      ].where((enabled) => enabled).length ==
       1;
 
   @override
@@ -967,10 +971,7 @@ class _PrinterCard extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             'Largura da bobina',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 13,
-              color: _darkBrown,
-            ),
+            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: _darkBrown),
           ),
           const SizedBox(height: 6),
           Row(
@@ -990,10 +991,7 @@ class _PrinterCard extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             'Vias da comanda',
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 13,
-              color: _darkBrown,
-            ),
+            style: GoogleFonts.plusJakartaSans(fontSize: 13, color: _darkBrown),
           ),
           const SizedBox(height: 6),
           Row(

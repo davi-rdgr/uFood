@@ -1,3 +1,4 @@
+import 'package:romeu_lanches_admin/components/layout/fit_width.dart';
 import 'package:romeu_lanches_admin/components/header/header.dart';
 import 'package:romeu_lanches_admin/core/format/currency.dart';
 import 'package:romeu_lanches_admin/features/report/view/report_controller.dart';
@@ -64,42 +65,39 @@ class _ReportViewState extends State<ReportView> {
       );
     }
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
-      child: Align(
-        alignment: Alignment.topLeft,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1248),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _TopBar(
-                date: report.date,
-                isLoading: _controller.isLoading.value,
-                onRefresh: _controller.load,
-              ),
-              const SizedBox(height: 14),
-              _StatsRow(report: report),
-              const SizedBox(height: 16),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: _TopSellersCard(sellers: report.topSellers)),
-                  const SizedBox(width: 16),
-                  SizedBox(
-                    width: 264,
-                    child: _PaymentBreakdownCard(
-                      entries: _controller.revenueByPayment.value,
-                    ),
+    return FitWidth(
+      minWidth: 960,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(32, 24, 32, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TopBar(
+              date: report.date,
+              isLoading: _controller.isLoading.value,
+              onRefresh: _controller.load,
+            ),
+            const SizedBox(height: 14),
+            _StatsRow(report: report),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: _TopSellersCard(sellers: report.topSellers)),
+                const SizedBox(width: 16),
+                SizedBox(
+                  width: 264,
+                  child: _PaymentBreakdownCard(
+                    entries: _controller.revenueByPayment.value,
                   ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              // Série de 24 horas ocupa a largura toda: espremida na coluna de
-              // 264 as barras não caberiam com os rótulos.
-              _HourlySalesCard(hours: _controller.hourlySales.value),
-            ],
-          ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            // Série de 24 horas ocupa a largura toda: espremida na coluna de
+            // 264 as barras não caberiam com os rótulos.
+            _HourlySalesCard(hours: _controller.hourlySales.value),
+          ],
         ),
       ),
     );

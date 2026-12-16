@@ -41,6 +41,47 @@ class ApiClient {
 
   Future<dynamic> delete(String path) => _send('DELETE', path);
 
+  /// `multipart/form-data` com um arquivo em [field] e campos de texto em
+  /// [fields]. Mesmo tratamento de erro das outras chamadas.
+  Future<dynamic> upload(
+    String path, {
+    required String field,
+    required List<int> bytes,
+    required String filename,
+    Map<String, String> fields = const {},
+  }) async {
+    final request =
+        http.MultipartRequest(
+            'POST',
+            Uri.parse('${AppEnvironment.current.baseUrl}$path'),
+          )
+          ..headers.addAll({
+            'Accept': 'application/json',
+            ..._session.authHeader,
+          })
+          ..fields.addAll(fields)
+          ..files.add(
+            http.MultipartFile.fromBytes(field, bytes, filename: filename),
+          );
+
+    try {
+      // Upload de foto pode levar mais que uma chamada comum em internet lenta.
+      final streamed = await _http.send(request).timeout(ApiConfig.timeout * 4);
+      final response = await http.Response.fromStream(streamed);
+      return _handle(response, notifyUnauthorized: true);
+    } on TimeoutException {
+      throw const ApiException.network(
+        'O envio da imagem demorou demais. Tente de novo.',
+      );
+    } on SocketException {
+      throw const ApiException.network(
+        'Não foi possível conectar ao servidor. Verifique se o sistema está no ar.',
+      );
+    } on http.ClientException {
+      throw const ApiException.network('Falha de comunicação com o servidor.');
+    }
+  }
+
   Future<dynamic> _send(
     String method,
     String path, {

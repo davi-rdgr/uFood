@@ -8,6 +8,21 @@ class MenuService {
 
   const MenuService(this._api);
 
+  // ─── Imagens ────────────────────────────────────────────────────────────
+
+  /// `POST /admin/imagens` — o backend reduz a foto, guarda no armazenamento
+  /// da loja e devolve a URL pública, que vai no `imagemUrl` da categoria.
+  Future<String> uploadCategoryImage(List<int> bytes, String filename) async {
+    final json = await _api.upload(
+      '/admin/imagens',
+      field: 'arquivo',
+      bytes: bytes,
+      filename: filename,
+      fields: const {'tipo': 'categoria'},
+    );
+    return (json as Map<String, dynamic>)['url'] as String;
+  }
+
   // ─── Categorias ─────────────────────────────────────────────────────────
 
   Future<List<Category>> listCategories() async {

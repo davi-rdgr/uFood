@@ -1,6 +1,9 @@
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:romeu_lanches_admin/core/di/app_dependencies.dart';
 import 'package:romeu_lanches_admin/core/format/currency.dart';
+import 'package:romeu_lanches_admin/core/network/api_exception.dart';
 import 'package:romeu_lanches_admin/models/addition.dart';
 import 'package:romeu_lanches_admin/models/category.dart';
 import 'package:romeu_lanches_admin/models/product.dart';
@@ -20,7 +23,8 @@ Future<Product?> showProductFormDialog(
 }) {
   return showDialog<Product>(
     context: context,
-    builder: (_) => _ProductFormDialog(categoryId: categoryId, product: product),
+    builder: (_) =>
+        _ProductFormDialog(categoryId: categoryId, product: product),
   );
 }
 
@@ -36,7 +40,8 @@ Future<({String name, double price})?> showAdditionFormDialog(
 }
 
 /// Formulário de categoria. Devolve `(name, imageUrl)` — `imageUrl` `null`
-/// quando o campo fica vazio —, ou `null` se cancelado.
+/// quando a categoria fica sem imagem —, ou `null` se cancelado. A foto é
+/// enviada assim que escolhida; o formulário devolve só a URL.
 Future<({String name, String? imageUrl})?> showCategoryFormDialog(
   BuildContext context, {
   Category? category,
@@ -207,10 +212,9 @@ class _AdditionFormDialogState extends State<_AdditionFormDialog> {
 
   void _submit() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    Navigator.of(context).pop((
-      name: _name.text.trim(),
-      price: parseBrl(_price.text)!,
-    ));
+    Navigator.of(
+      context,
+    ).pop((name: _name.text.trim(), price: parseBrl(_price.text)!));
   }
 
   @override
@@ -266,31 +270,64 @@ class _CategoryFormDialog extends StatefulWidget {
 }
 
 class _CategoryFormDialogState extends State<_CategoryFormDialog> {
+  static const _maxBytes = 10 * 1024 * 1024;
+
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name;
-  late final TextEditingController _imageUrl;
+
+  /// URL da imagem atual (a que já existia ou a que acabou de subir).
+  String? _imageUrl;
+  bool _uploading = false;
+  String? _imageError;
 
   @override
   void initState() {
     super.initState();
     _name = TextEditingController(text: widget.category?.name ?? '');
-    _imageUrl = TextEditingController(text: widget.category?.imageUrl ?? '');
+    _imageUrl = widget.category?.imageUrl;
   }
 
   @override
   void dispose() {
     _name.dispose();
-    _imageUrl.dispose();
     super.dispose();
   }
 
+  /// Escolhe a foto no computador e já envia: o backend reduz e devolve a URL.
+  Future<void> _pickImage() async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(label: 'Imagens', extensions: ['jpg', 'jpeg', 'png']),
+      ],
+    );
+    if (file == null || !mounted) return;
+
+    final bytes = await file.readAsBytes();
+    if (bytes.length > _maxBytes) {
+      setState(() => _imageError = 'Arquivo grande demais. O limite é 10 MB.');
+      return;
+    }
+
+    setState(() {
+      _uploading = true;
+      _imageError = null;
+    });
+    try {
+      final url = await deps.menuFullDependencies.menuService
+          .uploadCategoryImage(bytes, file.name);
+      if (mounted) setState(() => _imageUrl = url);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _imageError = e.message);
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
+
   void _submit() {
+    // Salvar no meio do envio gravaria a categoria sem a foto nova.
+    if (_uploading) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final imageUrl = _imageUrl.text.trim();
-    Navigator.of(context).pop((
-      name: _name.text.trim(),
-      imageUrl: imageUrl.isEmpty ? null : imageUrl,
-    ));
+    Navigator.of(context).pop((name: _name.text.trim(), imageUrl: _imageUrl));
   }
 
   @override
@@ -312,17 +349,39 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
               validator: (v) =>
                   (v ?? '').trim().isEmpty ? 'Informe o nome.' : null,
             ),
-            _Field(
-              label: 'URL da imagem',
-              controller: _imageUrl,
-              hint: 'https://…  (a API não faz upload, só guarda o link)',
-              // Limite da coluna no backend; acima disso a API devolve 400.
-              validator: (v) => (v ?? '').trim().length > 500
-                  ? 'URL muito longa (máx. 500 caracteres).'
-                  : null,
-            ),
             Text(
-              'Opcional. A imagem vale para todos os itens da categoria.',
+              'Imagem',
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: _darkBrown,
+              ),
+            ),
+            const SizedBox(height: 6),
+            _ImagePicker(
+              imageUrl: _imageUrl,
+              uploading: _uploading,
+              onPick: _pickImage,
+              onRemove: () => setState(() {
+                _imageUrl = null;
+                _imageError = null;
+              }),
+            ),
+            if (_imageError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  _imageError!,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 11.5,
+                    color: _accent,
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
+            Text(
+              'Opcional. JPEG ou PNG, até 10 MB — a foto é reduzida '
+              'automaticamente. Vale para todos os itens da categoria.',
               style: GoogleFonts.plusJakartaSans(
                 fontSize: 11,
                 color: _mutedText,
@@ -332,6 +391,102 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Prévia da imagem + botões de escolher e remover.
+class _ImagePicker extends StatelessWidget {
+  final String? imageUrl;
+  final bool uploading;
+  final VoidCallback onPick;
+  final VoidCallback onRemove;
+
+  const _ImagePicker({
+    required this.imageUrl,
+    required this.uploading,
+    required this.onPick,
+    required this.onRemove,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = imageUrl != null && imageUrl!.isNotEmpty;
+    return Row(
+      children: [
+        Container(
+          width: 88,
+          height: 88,
+          decoration: BoxDecoration(
+            color: const Color(0xFFF5F0EB),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: const Color(0xFFDDD5CB)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: uploading
+              ? const Center(
+                  child: SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Color(0xFFEF7B00),
+                    ),
+                  ),
+                )
+              : hasImage
+              ? Image.network(
+                  imageUrl!,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const Icon(
+                    Icons.broken_image_outlined,
+                    color: _mutedText,
+                  ),
+                )
+              : const Icon(Icons.image_outlined, color: _mutedText, size: 28),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              OutlinedButton.icon(
+                onPressed: uploading ? null : onPick,
+                icon: const Icon(Icons.upload_rounded, size: 17),
+                label: Text(
+                  uploading
+                      ? 'Enviando…'
+                      : (hasImage ? 'Trocar imagem' : 'Escolher imagem'),
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _darkBrown,
+                  side: const BorderSide(color: Color(0xFFDDD5CB)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                ),
+              ),
+              if (hasImage && !uploading)
+                TextButton(
+                  onPressed: onRemove,
+                  style: TextButton.styleFrom(foregroundColor: _accent),
+                  child: Text(
+                    'Remover imagem',
+                    style: GoogleFonts.plusJakartaSans(fontSize: 12),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

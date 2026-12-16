@@ -23,6 +23,11 @@ class MenuService {
     return (json as Map<String, dynamic>)['url'] as String;
   }
 
+  /// `DELETE /admin/imagens?url=` — apaga do armazenamento uma imagem enviada
+  /// e não usada. O backend ignora URL de outra loja ou link externo.
+  Future<void> deleteImage(String url) =>
+      _api.delete('/admin/imagens?url=${Uri.encodeQueryComponent(url)}');
+
   // ─── Categorias ─────────────────────────────────────────────────────────
 
   Future<List<Category>> listCategories() async {

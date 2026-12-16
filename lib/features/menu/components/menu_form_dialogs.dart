@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -280,6 +282,13 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
   bool _uploading = false;
   String? _imageError;
 
+  /// Fotos enviadas enquanto este formulário esteve aberto. As que não ficarem
+  /// na categoria (formulário cancelado, ou trocada de novo antes de salvar)
+  /// são apagadas do armazenamento ao fechar. A imagem que já existia antes
+  /// quem apaga é o backend, depois que a troca é salva.
+  final _uploadedHere = <String>[];
+  bool _saved = false;
+
   @override
   void initState() {
     super.initState();
@@ -290,7 +299,18 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
   @override
   void dispose() {
     _name.dispose();
+    _discardUnusedUploads();
     super.dispose();
+  }
+
+  void _discardUnusedUploads() {
+    final keep = _saved ? _imageUrl : null;
+    final service = deps.menuFullDependencies.menuService;
+    for (final url in _uploadedHere) {
+      if (url == keep) continue;
+      // Melhor esforço: se falhar, sobra um arquivo órfão no storage, nada mais.
+      unawaited(service.deleteImage(url).catchError((_) {}));
+    }
   }
 
   /// Escolhe a foto no computador e já envia: o backend reduz e devolve a URL.
@@ -315,6 +335,7 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
     try {
       final url = await deps.menuFullDependencies.menuService
           .uploadCategoryImage(bytes, file.name);
+      _uploadedHere.add(url);
       if (mounted) setState(() => _imageUrl = url);
     } on ApiException catch (e) {
       if (mounted) setState(() => _imageError = e.message);
@@ -327,6 +348,7 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
     // Salvar no meio do envio gravaria a categoria sem a foto nova.
     if (_uploading) return;
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    _saved = true;
     Navigator.of(context).pop((name: _name.text.trim(), imageUrl: _imageUrl));
   }
 

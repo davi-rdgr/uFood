@@ -70,4 +70,17 @@ void main() {
       ),
     );
   });
+
+  test('apagar imagem manda DELETE com a url codificada', () async {
+    final s = servico((_) => http.Response('', 204));
+    const url =
+        'https://p.supabase.co/storage/v1/object/public/cardapio/lojas/a/categorias/b/800.jpg';
+
+    await s.deleteImage(url);
+
+    expect(recebida.method, 'DELETE');
+    expect(recebida.url.path, '/admin/imagens');
+    expect(recebida.url.queryParameters['url'], url);
+    expect(recebida.headers['Authorization'], 'Bearer tok-admin');
+  });
 }

@@ -148,6 +148,16 @@ void main() {
         ],
       };
     }
+    if (path == '/admin/relatorio/dias') {
+      return [
+        for (var i = 0; i < 40; i++)
+          {
+            'data': isoDate(DateTime(2026, 12, 16).subtract(Duration(days: i))),
+            'quantidadePedidos': 30 + i,
+            'faturamento': 1234.5 + i,
+          },
+      ];
+    }
     if (path == '/admin/relatorio/vendas-por-hora') {
       return [
         for (final h in [for (var i = 2; i < 24; i++) i, 0, 1])

@@ -5,6 +5,7 @@ import 'package:romeu_lanches_admin/features/report/view/report_controller.dart'
 import 'package:romeu_lanches_admin/models/daily_report.dart';
 import 'package:romeu_lanches_admin/models/hourly_sales.dart';
 import 'package:romeu_lanches_admin/models/revenue_by_payment.dart';
+import 'package:romeu_lanches_admin/models/sales_day.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:signals_flutter/signals_flutter.dart';
@@ -25,6 +26,19 @@ class ReportView extends StatefulWidget {
 
 class _ReportViewState extends State<ReportView> {
   ReportController get _controller => widget.controller;
+
+  Future<void> _selectDate(DateTime? date) async {
+    final error = await _controller.selectDate(date);
+    if (error == null || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(error, style: GoogleFonts.plusJakartaSans(fontSize: 13)),
+        backgroundColor: _darkBrown,
+        behavior: SnackBarBehavior.floating,
+        width: 420,
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -73,17 +87,22 @@ class _ReportViewState extends State<ReportView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _TopBar(
-              date: report.date,
-              isLoading: _controller.isLoading.value,
+              controller: _controller,
               onRefresh: _controller.load,
+              onSelectDate: _selectDate,
             ),
             const SizedBox(height: 14),
-            _StatsRow(report: report),
+            _StatsRow(report: report, isToday: _controller.isToday),
             const SizedBox(height: 16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: _TopSellersCard(sellers: report.topSellers)),
+                Expanded(
+                  child: _TopSellersCard(
+                    sellers: report.topSellers,
+                    isToday: _controller.isToday,
+                  ),
+                ),
                 const SizedBox(width: 16),
                 SizedBox(
                   width: 264,
@@ -105,28 +124,55 @@ class _ReportViewState extends State<ReportView> {
 }
 
 class _TopBar extends StatelessWidget {
-  final DateTime date;
-  final bool isLoading;
+  final ReportController controller;
   final VoidCallback onRefresh;
+  final ValueChanged<DateTime?> onSelectDate;
 
   const _TopBar({
-    required this.date,
-    required this.isLoading,
+    required this.controller,
     required this.onRefresh,
+    required this.onSelectDate,
   });
 
   @override
   Widget build(BuildContext context) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
+    final isLoading = controller.isLoading.value;
 
     return Row(
       children: [
-        Text(
-          'Fechamento de $day/$month · considera apenas pedidos concluídos',
-          style: GoogleFonts.plusJakartaSans(fontSize: 12, color: _mutedText),
+        _DayPicker(
+          today: controller.todayDate.value,
+          selected: controller.selectedDate.value,
+          pastDays: controller.pastDays.value,
+          onChanged: onSelectDate,
         ),
-        const Spacer(),
+        if (!controller.isToday) ...[
+          const SizedBox(width: 8),
+          TextButton.icon(
+            onPressed: () => onSelectDate(null),
+            icon: const Icon(Icons.today_outlined, size: 17),
+            label: Text(
+              'Voltar para hoje',
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            style: TextButton.styleFrom(
+              foregroundColor: _accent,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+            ),
+          ),
+        ],
+        const SizedBox(width: 14),
+        Expanded(
+          child: Text(
+            'Considera apenas pedidos concluídos',
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.plusJakartaSans(fontSize: 12, color: _mutedText),
+          ),
+        ),
+        const SizedBox(width: 12),
         OutlinedButton.icon(
           onPressed: isLoading ? null : onRefresh,
           icon: isLoading
@@ -143,19 +189,132 @@ class _TopBar extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: _darkBrown,
-            side: const BorderSide(color: Color(0xFFECE4DA)),
-            backgroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(11),
-            ),
-          ),
+          style: _outlined,
         ),
       ],
     );
   }
+}
+
+final _outlined = OutlinedButton.styleFrom(
+  foregroundColor: _darkBrown,
+  side: const BorderSide(color: Color(0xFFECE4DA)),
+  backgroundColor: Colors.white,
+  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+);
+
+/// Seletor do dia: "Hoje" sempre primeiro, depois só os dias passados que
+/// tiveram pedido concluído, do mais recente ao mais antigo.
+class _DayPicker extends StatelessWidget {
+  final DateTime? today;
+  final DateTime? selected;
+  final List<SalesDay> pastDays;
+  final ValueChanged<DateTime?> onChanged;
+
+  const _DayPicker({
+    required this.today,
+    required this.selected,
+    required this.pastDays,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final days = [...pastDays];
+    // O dia na tela tem de estar na lista, mesmo que ela não tenha carregado.
+    if (selected != null && !days.any((d) => d.date == selected)) {
+      days.insert(0, SalesDay(date: selected!, orderCount: 0, revenue: 0));
+    }
+
+    final label = GoogleFonts.plusJakartaSans(
+      fontSize: 13,
+      fontWeight: FontWeight.w600,
+      color: _darkBrown,
+    );
+    final detail = GoogleFonts.plusJakartaSans(fontSize: 12, color: _mutedText);
+
+    return Container(
+      height: 46,
+      padding: const EdgeInsets.only(left: 14, right: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFECE4DA)),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<DateTime?>(
+          value: selected,
+          icon: const Icon(Icons.expand_more, size: 20, color: _mutedText),
+          borderRadius: BorderRadius.circular(11),
+          dropdownColor: Colors.white,
+          menuMaxHeight: 420,
+          // O menu mostra pedidos e faturamento: mais largo que o botão.
+          menuWidth: 340,
+          onChanged: onChanged,
+          // Fechado: só o dia. Aberto: dia, pedidos e faturamento.
+          selectedItemBuilder: (_) => [
+            _closed(
+              Icons.calendar_today_outlined,
+              today == null ? 'Hoje' : 'Hoje · ${_dayLabel(today!)}',
+              label,
+            ),
+            for (final d in days)
+              _closed(Icons.history, _dayLabel(d.date), label),
+          ],
+          items: [
+            DropdownMenuItem<DateTime?>(
+              value: null,
+              child: Text(
+                today == null ? 'Hoje' : 'Hoje · ${_dayLabel(today!)}',
+                style: label,
+              ),
+            ),
+            for (final d in days)
+              DropdownMenuItem<DateTime?>(
+                value: d.date,
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 92,
+                      child: Text(_dayLabel(d.date), style: label),
+                    ),
+                    if (d.orderCount > 0)
+                      Flexible(
+                        child: Text(
+                          '${d.orderCount} ${d.orderCount == 1 ? 'pedido' : 'pedidos'}'
+                          ' · ${brl(d.revenue)}',
+                          overflow: TextOverflow.ellipsis,
+                          style: detail,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _closed(IconData icon, String text, TextStyle style) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 16, color: _mutedText),
+      const SizedBox(width: 8),
+      Text(text, style: style),
+    ],
+  );
+}
+
+const _weekdays = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+
+/// "seg, 15/12" — e o ano quando não é o corrente ("seg, 15/12/2025").
+String _dayLabel(DateTime d) {
+  final day = d.day.toString().padLeft(2, '0');
+  final month = d.month.toString().padLeft(2, '0');
+  final year = d.year == DateTime.now().year ? '' : '/${d.year}';
+  return '${_weekdays[d.weekday - 1]}, $day/$month$year';
 }
 
 // ─── Indicadores ──────────────────────────────────────────────────────────────
@@ -163,7 +322,9 @@ class _TopBar extends StatelessWidget {
 class _StatsRow extends StatelessWidget {
   final DailyReport report;
 
-  const _StatsRow({required this.report});
+  final bool isToday;
+
+  const _StatsRow({required this.report, required this.isToday});
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +334,7 @@ class _StatsRow extends StatelessWidget {
       children: [
         Expanded(
           child: _StatCard(
-            title: 'FATURAMENTO HOJE',
+            title: isToday ? 'FATURAMENTO HOJE' : 'FATURAMENTO DO DIA',
             value: brl(report.revenue),
           ),
         ),
@@ -279,7 +440,9 @@ class _StatCard extends StatelessWidget {
 class _TopSellersCard extends StatelessWidget {
   final List<TopSeller> sellers;
 
-  const _TopSellersCard({required this.sellers});
+  final bool isToday;
+
+  const _TopSellersCard({required this.sellers, required this.isToday});
 
   @override
   Widget build(BuildContext context) {
@@ -315,7 +478,9 @@ class _TopSellersCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
-                  'Nenhum pedido concluído hoje ainda.',
+                  isToday
+                      ? 'Nenhum pedido concluído hoje ainda.'
+                      : 'Nenhum pedido concluído neste dia.',
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 13,
                     color: _mutedText,

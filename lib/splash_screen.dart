@@ -54,7 +54,8 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFBF360C),
+      // Creme do fundo da marca: o quadrado laranja do logo aparece inteiro.
+      backgroundColor: const Color(0xFFFDF4E8),
       body: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,
@@ -63,29 +64,12 @@ class _SplashScreenState extends State<SplashScreen>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset(
-                    'assets/images/burguer.webp',
-                    width: 160,
-                    height: 160,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                const SizedBox(height: 24),
-                const Text(
-                  AppBrand.product,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 8),
+                // O logo já traz o nome ("u" + "food").
+                Image.asset(AppBrand.logo, width: 200, height: 200),
+                const SizedBox(height: 20),
                 const Text(
                   'por ${AppBrand.company}',
-                  style: TextStyle(color: Colors.white70, fontSize: 15),
+                  style: TextStyle(color: Color(0xFF8A6A55), fontSize: 15),
                 ),
               ],
             ),

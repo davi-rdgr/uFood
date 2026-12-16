@@ -63,7 +63,13 @@ void main() {
         .setMockMessageHandler('flutter/assets', (message) async {
           final key = utf8.decode(message!.buffer.asUint8List());
           final path = assets[key];
-          if (path == null) return null;
+          if (path == null) {
+        // Os demais (imagens, manifesto) vêm do pacote de assets do teste.
+        final file = File('build/unit_test_assets/$key');
+        return file.existsSync()
+            ? ByteData.sublistView(file.readAsBytesSync())
+            : null;
+      }
           return ByteData.sublistView(File(path).readAsBytesSync());
         });
     final icons = FontLoader('MaterialIcons')

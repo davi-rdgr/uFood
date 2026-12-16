@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Romeu Lanches" "\0"
-            VALUE "FileDescription", "Romeu Lanches" "\0"
+            VALUE "CompanyName", "DRS Tecnologia" "\0"
+            VALUE "FileDescription", "uFood" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "RomeuLanches" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Romeu Lanches. All rights reserved." "\0"
+            VALUE "InternalName", "uFood" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 DRS Tecnologia. All rights reserved." "\0"
             VALUE "OriginalFilename", "RomeuLanches.exe" "\0"
-            VALUE "ProductName", "Romeu Lanches" "\0"
+            VALUE "ProductName", "uFood" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

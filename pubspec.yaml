@@ -37,8 +37,8 @@ flutter:
 
 
 flutter_launcher_icons:
-  image_path: "assets/images/burguer.webp"
+  image_path: "assets/images/ufood_icon.png"
   windows:
     generate: true
-    image_path: "assets/images/burguer.webp"
+    image_path: "assets/images/ufood_icon.png"
     icon_size: 48

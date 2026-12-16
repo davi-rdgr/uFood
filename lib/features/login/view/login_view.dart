@@ -452,15 +452,8 @@ class _BrandPanel extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(24),
-                child: Image.asset(
-                  'assets/images/burguer.webp',
-                  width: 132,
-                  height: 132,
-                  fit: BoxFit.cover,
-                ),
-              ),
+              // Só o "u": o nome vem escrito logo abaixo.
+              Image.asset(AppBrand.icon, width: 120, height: 120),
               const SizedBox(height: 32),
               Text(
                 AppBrand.product,
@@ -514,26 +507,7 @@ class _BrandMark extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFFE23725), Color(0xFFF97316)],
-            ),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            AppBrand.product[0],
-            style: GoogleFonts.bricolageGrotesque(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ),
+        Image.asset(AppBrand.icon, width: 40, height: 40),
         const SizedBox(width: 10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,

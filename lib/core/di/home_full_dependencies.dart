@@ -1,11 +1,11 @@
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/core/printing/ticket_printer.dart';
-import 'package:romeu_lanches_admin/core/sound/new_order_alert.dart';
-import 'package:romeu_lanches_admin/features/home/data/order_service.dart';
-import 'package:romeu_lanches_admin/features/home/data/orders_realtime.dart';
-import 'package:romeu_lanches_admin/features/home/view/home_controller.dart';
-import 'package:romeu_lanches_admin/features/report/data/report_service.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/core/printing/ticket_printer.dart';
+import 'package:ufood_admin/core/sound/new_order_alert.dart';
+import 'package:ufood_admin/features/home/data/order_service.dart';
+import 'package:ufood_admin/features/home/data/orders_realtime.dart';
+import 'package:ufood_admin/features/home/view/home_controller.dart';
+import 'package:ufood_admin/features/report/data/report_service.dart';
 
 class HomeFullDependencies {
   late final OrderService orderService;

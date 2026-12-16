@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/auth/jwt_claims.dart';
-import 'package:romeu_lanches_admin/core/config/app_environment.dart';
-import 'package:romeu_lanches_admin/models/order.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/auth/jwt_claims.dart';
+import 'package:ufood_admin/core/config/app_environment.dart';
+import 'package:ufood_admin/models/order.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 import 'package:stomp_dart_client/stomp_dart_client.dart';
 

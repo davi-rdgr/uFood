@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:romeu_lanches_admin/core/auth/token_vault.dart';
+import 'package:ufood_admin/core/auth/token_vault.dart';
 
 /// Token do último login do admin, para a entrada com um clique.
 ///

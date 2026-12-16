@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:romeu_lanches_admin/core/printing/cp860.dart';
+import 'package:ufood_admin/core/printing/cp860.dart';
 
 /// Descarta os comandos ESC/POS e devolve as linhas de texto do cupom.
 ///

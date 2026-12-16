@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/core/printing/esc_pos_document.dart';
-import 'package:romeu_lanches_admin/core/printing/paper_width.dart';
+import 'package:ufood_admin/core/printing/esc_pos_document.dart';
+import 'package:ufood_admin/core/printing/paper_width.dart';
 
 import 'escpos_preview.dart';
 

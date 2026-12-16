@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/features/menu/data/menu_service.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/features/menu/data/menu_service.dart';
 
 void main() {
   late http.Request recebida;

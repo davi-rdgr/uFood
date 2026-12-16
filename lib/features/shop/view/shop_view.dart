@@ -1,10 +1,10 @@
-import 'package:romeu_lanches_admin/components/layout/fit_width.dart';
-import 'package:romeu_lanches_admin/components/header/header.dart';
-import 'package:romeu_lanches_admin/core/format/currency.dart';
-import 'package:romeu_lanches_admin/core/printing/paper_width.dart';
-import 'package:romeu_lanches_admin/features/shop/view/shop_controller.dart';
-import 'package:romeu_lanches_admin/models/business_hours.dart';
-import 'package:romeu_lanches_admin/models/store_config.dart';
+import 'package:ufood_admin/components/layout/fit_width.dart';
+import 'package:ufood_admin/components/header/header.dart';
+import 'package:ufood_admin/core/format/currency.dart';
+import 'package:ufood_admin/core/printing/paper_width.dart';
+import 'package:ufood_admin/features/shop/view/shop_controller.dart';
+import 'package:ufood_admin/models/business_hours.dart';
+import 'package:ufood_admin/models/store_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';

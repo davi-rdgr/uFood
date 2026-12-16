@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:romeu_lanches_admin/core/di/app_dependencies.dart';
-import 'package:romeu_lanches_admin/core/format/currency.dart';
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/models/addition.dart';
-import 'package:romeu_lanches_admin/models/category.dart';
-import 'package:romeu_lanches_admin/models/product.dart';
+import 'package:ufood_admin/core/di/app_dependencies.dart';
+import 'package:ufood_admin/core/format/currency.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/models/addition.dart';
+import 'package:ufood_admin/models/category.dart';
+import 'package:ufood_admin/models/product.dart';
 
 const _darkBrown = Color(0xFF2A1F17);
 const _mutedText = Color(0xFF998875);

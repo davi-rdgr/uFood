@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/config/app_environment.dart';
-import 'package:romeu_lanches_admin/core/network/api_config.dart';
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/config/app_environment.dart';
+import 'package:ufood_admin/core/network/api_config.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
 
 /// Cliente HTTP da API. Injeta o `Authorization` da sessão, decodifica o JSON
 /// e converte qualquer resposta fora da faixa 2xx em [ApiException].

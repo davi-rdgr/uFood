@@ -1,5 +1,5 @@
-import 'package:romeu_lanches_admin/features/home/components/home_card.dart';
-import 'package:romeu_lanches_admin/models/order.dart';
+import 'package:ufood_admin/features/home/components/home_card.dart';
+import 'package:ufood_admin/models/order.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 

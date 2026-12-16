@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/core/printing/cp860.dart';
+import 'package:ufood_admin/core/printing/cp860.dart';
 
 void main() {
   group('sanitize', () {

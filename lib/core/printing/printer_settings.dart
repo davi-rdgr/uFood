@@ -1,6 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:romeu_lanches_admin/core/printing/paper_width.dart';
-import 'package:romeu_lanches_admin/core/printing/windows_raw_printer.dart';
+import 'package:ufood_admin/core/printing/paper_width.dart';
+import 'package:ufood_admin/core/printing/windows_raw_printer.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 /// Qual impressora recebe a comanda e em que largura de bobina.

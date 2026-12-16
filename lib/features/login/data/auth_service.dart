@@ -1,5 +1,5 @@
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/features/login/data/login_response.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/features/login/data/login_response.dart';
 
 class AuthService {
   final ApiClient _api;

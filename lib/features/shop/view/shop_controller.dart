@@ -1,13 +1,13 @@
-import 'package:romeu_lanches_admin/components/scaffolds/scaffold/scaffold_controller.dart';
-import 'package:romeu_lanches_admin/core/navigation/app_messenger.dart';
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/core/printing/paper_width.dart';
-import 'package:romeu_lanches_admin/core/printing/printer_settings.dart';
-import 'package:romeu_lanches_admin/core/printing/ticket_printer.dart';
-import 'package:romeu_lanches_admin/core/printing/windows_raw_printer.dart';
-import 'package:romeu_lanches_admin/features/shop/data/store_service.dart';
-import 'package:romeu_lanches_admin/models/business_hours.dart';
-import 'package:romeu_lanches_admin/models/store_config.dart';
+import 'package:ufood_admin/components/scaffolds/scaffold/scaffold_controller.dart';
+import 'package:ufood_admin/core/navigation/app_messenger.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/core/printing/paper_width.dart';
+import 'package:ufood_admin/core/printing/printer_settings.dart';
+import 'package:ufood_admin/core/printing/ticket_printer.dart';
+import 'package:ufood_admin/core/printing/windows_raw_printer.dart';
+import 'package:ufood_admin/features/shop/data/store_service.dart';
+import 'package:ufood_admin/models/business_hours.dart';
+import 'package:ufood_admin/models/store_config.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class ShopController {

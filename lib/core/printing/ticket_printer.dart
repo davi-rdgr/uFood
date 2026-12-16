@@ -1,13 +1,13 @@
 import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:romeu_lanches_admin/core/config/app_brand.dart';
-import 'package:romeu_lanches_admin/core/printing/esc_pos_document.dart';
-import 'package:romeu_lanches_admin/core/printing/order_ticket.dart';
-import 'package:romeu_lanches_admin/core/printing/printer_settings.dart';
-import 'package:romeu_lanches_admin/core/printing/windows_raw_printer.dart';
-import 'package:romeu_lanches_admin/models/order.dart';
-import 'package:romeu_lanches_admin/models/order_detail.dart';
+import 'package:ufood_admin/core/config/app_brand.dart';
+import 'package:ufood_admin/core/printing/esc_pos_document.dart';
+import 'package:ufood_admin/core/printing/order_ticket.dart';
+import 'package:ufood_admin/core/printing/printer_settings.dart';
+import 'package:ufood_admin/core/printing/windows_raw_printer.dart';
+import 'package:ufood_admin/models/order.dart';
+import 'package:ufood_admin/models/order_detail.dart';
 
 /// Junta config + conteúdo + spooler: é o que a UI chama.
 class TicketPrinter {

@@ -13,21 +13,21 @@ import 'package:google_fonts/src/google_fonts_base.dart' as gf;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:romeu_lanches_admin/core/di/app_dependencies.dart';
-import 'package:romeu_lanches_admin/core/printing/printer_settings.dart';
-import 'package:romeu_lanches_admin/core/sound/new_order_alert.dart';
-import 'package:romeu_lanches_admin/components/layout/fit_width.dart';
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/features/menu/data/menu_service.dart';
-import 'package:romeu_lanches_admin/features/menu/view/menu_controller.dart';
-import 'package:romeu_lanches_admin/features/menu/view/menu_view.dart';
-import 'package:romeu_lanches_admin/features/report/data/report_service.dart';
-import 'package:romeu_lanches_admin/features/shop/data/store_service.dart';
-import 'package:romeu_lanches_admin/features/shop/view/shop_controller.dart';
-import 'package:romeu_lanches_admin/features/shop/view/shop_view.dart';
-import 'package:romeu_lanches_admin/features/report/view/report_controller.dart';
-import 'package:romeu_lanches_admin/features/report/view/report_view.dart';
+import 'package:ufood_admin/core/di/app_dependencies.dart';
+import 'package:ufood_admin/core/printing/printer_settings.dart';
+import 'package:ufood_admin/core/sound/new_order_alert.dart';
+import 'package:ufood_admin/components/layout/fit_width.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/features/menu/data/menu_service.dart';
+import 'package:ufood_admin/features/menu/view/menu_controller.dart';
+import 'package:ufood_admin/features/menu/view/menu_view.dart';
+import 'package:ufood_admin/features/report/data/report_service.dart';
+import 'package:ufood_admin/features/shop/data/store_service.dart';
+import 'package:ufood_admin/features/shop/view/shop_controller.dart';
+import 'package:ufood_admin/features/shop/view/shop_view.dart';
+import 'package:ufood_admin/features/report/view/report_controller.dart';
+import 'package:ufood_admin/features/report/view/report_view.dart';
 
 /// Cardápio e relatório em várias larguras de janela: nada estoura
 /// (as faixas amarelas e pretas do Flutter) e a página usa a largura toda.

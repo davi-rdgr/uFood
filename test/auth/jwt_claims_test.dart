@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/core/auth/jwt_claims.dart';
-import 'package:romeu_lanches_admin/features/home/data/orders_realtime.dart';
+import 'package:ufood_admin/core/auth/jwt_claims.dart';
+import 'package:ufood_admin/features/home/data/orders_realtime.dart';
 
 String _token(Map<String, dynamic> payload) {
   String part(Object o) =>

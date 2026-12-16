@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/core/auth/saved_session.dart';
+import 'package:ufood_admin/core/auth/saved_session.dart';
 
 String _jwt(Map<String, dynamic> payload) {
   String part(Object json) =>

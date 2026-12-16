@@ -1,7 +1,7 @@
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/auth/saved_session.dart';
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/features/login/data/auth_service.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/auth/saved_session.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/features/login/data/auth_service.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class LoginController {

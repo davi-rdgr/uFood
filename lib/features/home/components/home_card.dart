@@ -1,7 +1,7 @@
-import 'package:romeu_lanches_admin/core/format/currency.dart';
-import 'package:romeu_lanches_admin/models/delivery_type.dart';
-import 'package:romeu_lanches_admin/models/order.dart';
-import 'package:romeu_lanches_admin/models/order_status.dart';
+import 'package:ufood_admin/core/format/currency.dart';
+import 'package:ufood_admin/models/delivery_type.dart';
+import 'package:ufood_admin/models/order.dart';
+import 'package:ufood_admin/models/order_status.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 

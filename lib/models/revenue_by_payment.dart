@@ -1,4 +1,4 @@
-import 'package:romeu_lanches_admin/models/payment_method.dart';
+import 'package:ufood_admin/models/payment_method.dart';
 
 /// `FaturamentoPorFormaResponse` — o faturamento do dia de uma forma de
 /// pagamento.

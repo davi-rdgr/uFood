@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/components/layout/fit_width.dart';
+import 'package:ufood_admin/components/layout/fit_width.dart';
 
 void main() {
   Widget page(double width) => MaterialApp(

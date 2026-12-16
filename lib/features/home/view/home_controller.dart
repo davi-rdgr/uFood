@@ -1,17 +1,17 @@
 import 'dart:async';
 
-import 'package:romeu_lanches_admin/core/format/currency.dart';
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/core/printing/ticket_printer.dart';
-import 'package:romeu_lanches_admin/core/printing/windows_raw_printer.dart';
-import 'package:romeu_lanches_admin/core/sound/new_order_alert.dart';
-import 'package:romeu_lanches_admin/features/home/data/order_service.dart';
-import 'package:romeu_lanches_admin/features/home/data/orders_realtime.dart';
-import 'package:romeu_lanches_admin/features/report/data/report_service.dart';
-import 'package:romeu_lanches_admin/models/daily_report.dart';
-import 'package:romeu_lanches_admin/models/order.dart';
-import 'package:romeu_lanches_admin/models/order_detail.dart';
-import 'package:romeu_lanches_admin/models/order_status.dart';
+import 'package:ufood_admin/core/format/currency.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/core/printing/ticket_printer.dart';
+import 'package:ufood_admin/core/printing/windows_raw_printer.dart';
+import 'package:ufood_admin/core/sound/new_order_alert.dart';
+import 'package:ufood_admin/features/home/data/order_service.dart';
+import 'package:ufood_admin/features/home/data/orders_realtime.dart';
+import 'package:ufood_admin/features/report/data/report_service.dart';
+import 'package:ufood_admin/models/daily_report.dart';
+import 'package:ufood_admin/models/order.dart';
+import 'package:ufood_admin/models/order_detail.dart';
+import 'package:ufood_admin/models/order_status.dart';
 import 'package:flutter/material.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 

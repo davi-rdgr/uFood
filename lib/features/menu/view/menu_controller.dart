@@ -1,8 +1,8 @@
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/features/menu/data/menu_service.dart';
-import 'package:romeu_lanches_admin/models/addition.dart';
-import 'package:romeu_lanches_admin/models/category.dart';
-import 'package:romeu_lanches_admin/models/product.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/features/menu/data/menu_service.dart';
+import 'package:ufood_admin/models/addition.dart';
+import 'package:ufood_admin/models/category.dart';
+import 'package:ufood_admin/models/product.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class MenuController {

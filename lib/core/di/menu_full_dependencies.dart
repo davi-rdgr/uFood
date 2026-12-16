@@ -1,6 +1,6 @@
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/features/menu/data/menu_service.dart';
-import 'package:romeu_lanches_admin/features/menu/view/menu_controller.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/features/menu/data/menu_service.dart';
+import 'package:ufood_admin/features/menu/view/menu_controller.dart';
 
 class MenuFullDependencies {
   late final MenuService menuService;

@@ -1,5 +1,5 @@
-name: romeu_lanches_admin
-description: "Administração do ecossistema de vendas do Romeu Lanches."
+name: ufood_admin
+description: "Painel administrativo do uFood, da DRS Tecnologia."
 publish_to: "none" 
 
 version: 1.0.0+2

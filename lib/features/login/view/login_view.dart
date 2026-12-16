@@ -1,7 +1,7 @@
-import 'package:romeu_lanches_admin/core/config/app_brand.dart';
+import 'package:ufood_admin/core/config/app_brand.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:romeu_lanches_admin/features/login/view/login_controller.dart';
+import 'package:ufood_admin/features/login/view/login_controller.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class LoginView extends StatefulWidget {

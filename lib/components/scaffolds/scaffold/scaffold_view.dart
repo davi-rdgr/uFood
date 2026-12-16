@@ -1,5 +1,5 @@
-import 'package:romeu_lanches_admin/components/scaffolds/scaffold/scaffold_controller.dart';
-import 'package:romeu_lanches_admin/core/di/app_dependencies.dart';
+import 'package:ufood_admin/components/scaffolds/scaffold/scaffold_controller.dart';
+import 'package:ufood_admin/core/di/app_dependencies.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:signals_flutter/signals_flutter.dart';

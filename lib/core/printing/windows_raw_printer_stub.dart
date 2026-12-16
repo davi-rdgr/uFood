@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:romeu_lanches_admin/core/printing/printer_exception.dart';
+import 'package:ufood_admin/core/printing/printer_exception.dart';
 
 /// Substituto de [WindowsRawPrinter] em plataformas sem `dart:ffi` (web):
 /// não há impressoras, e imprimir avisa que só funciona no app do Windows.

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/core/config/app_environment.dart';
+import 'package:ufood_admin/core/config/app_environment.dart';
 
 void main() {
   test('sem ENV, o build aponta para local — nunca prod', () {

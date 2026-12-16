@@ -1,8 +1,8 @@
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/models/daily_report.dart';
-import 'package:romeu_lanches_admin/models/hourly_sales.dart';
-import 'package:romeu_lanches_admin/models/revenue_by_payment.dart';
-import 'package:romeu_lanches_admin/models/sales_day.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/models/daily_report.dart';
+import 'package:ufood_admin/models/hourly_sales.dart';
+import 'package:ufood_admin/models/revenue_by_payment.dart';
+import 'package:ufood_admin/models/sales_day.dart';
 
 /// Os três relatórios compartilham o mesmo recorte: apenas pedidos concluídos
 /// de um **dia operacional** (das 2h de um dia às 2h do seguinte, no fuso da

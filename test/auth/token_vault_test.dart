@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:romeu_lanches_admin/core/auth/token_vault.dart';
+import 'package:ufood_admin/core/auth/token_vault.dart';
 
 void main() {
   test(

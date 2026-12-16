@@ -1,6 +1,6 @@
-import 'package:romeu_lanches_admin/models/delivery_type.dart';
-import 'package:romeu_lanches_admin/models/order_status.dart';
-import 'package:romeu_lanches_admin/models/payment_method.dart';
+import 'package:ufood_admin/models/delivery_type.dart';
+import 'package:ufood_admin/models/order_status.dart';
+import 'package:ufood_admin/models/payment_method.dart';
 
 /// `PedidoResumoResponse` — a versão rasa que alimenta os cards do kanban.
 ///

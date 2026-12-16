@@ -1,6 +1,6 @@
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/models/business_hours.dart';
-import 'package:romeu_lanches_admin/models/store_config.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/models/business_hours.dart';
+import 'package:ufood_admin/models/store_config.dart';
 
 class StoreService {
   final ApiClient _api;

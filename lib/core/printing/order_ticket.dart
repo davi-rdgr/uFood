@@ -1,13 +1,13 @@
 import 'dart:typed_data';
 
-import 'package:romeu_lanches_admin/core/format/currency.dart';
-import 'package:romeu_lanches_admin/core/printing/esc_pos_document.dart';
-import 'package:romeu_lanches_admin/core/printing/paper_width.dart';
-import 'package:romeu_lanches_admin/models/delivery_type.dart';
-import 'package:romeu_lanches_admin/models/order.dart';
-import 'package:romeu_lanches_admin/models/order_detail.dart';
-import 'package:romeu_lanches_admin/models/order_item.dart';
-import 'package:romeu_lanches_admin/models/payment_method.dart';
+import 'package:ufood_admin/core/format/currency.dart';
+import 'package:ufood_admin/core/printing/esc_pos_document.dart';
+import 'package:ufood_admin/core/printing/paper_width.dart';
+import 'package:ufood_admin/models/delivery_type.dart';
+import 'package:ufood_admin/models/order.dart';
+import 'package:ufood_admin/models/order_detail.dart';
+import 'package:ufood_admin/models/order_item.dart';
+import 'package:ufood_admin/models/payment_method.dart';
 
 /// Monta a comanda de um pedido. Função pura: pedido entra, bytes ESC/POS
 /// saem — dá para testar sem impressora nenhuma.

@@ -1,4 +1,4 @@
-import 'package:romeu_lanches_admin/core/config/app_brand.dart';
+import 'package:ufood_admin/core/config/app_brand.dart';
 import 'package:flutter/material.dart';
 import 'core/di/app_dependencies.dart';
 import 'core/navigation/fade_route.dart';

@@ -1,4 +1,4 @@
-import 'package:romeu_lanches_admin/core/config/app_brand.dart';
+import 'package:ufood_admin/core/config/app_brand.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'core/config/app_environment.dart';

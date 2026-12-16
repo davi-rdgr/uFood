@@ -1,8 +1,8 @@
-import 'package:romeu_lanches_admin/core/auth/auth_session.dart';
-import 'package:romeu_lanches_admin/core/auth/saved_session.dart';
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/features/login/data/auth_service.dart';
-import 'package:romeu_lanches_admin/features/login/view/login_controller.dart';
+import 'package:ufood_admin/core/auth/auth_session.dart';
+import 'package:ufood_admin/core/auth/saved_session.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/features/login/data/auth_service.dart';
+import 'package:ufood_admin/features/login/view/login_controller.dart';
 
 class LoginFullDependencies {
   late final AuthService authService;

@@ -1,7 +1,7 @@
-import 'package:romeu_lanches_admin/core/network/api_client.dart';
-import 'package:romeu_lanches_admin/models/addition.dart';
-import 'package:romeu_lanches_admin/models/category.dart';
-import 'package:romeu_lanches_admin/models/product.dart';
+import 'package:ufood_admin/core/network/api_client.dart';
+import 'package:ufood_admin/models/addition.dart';
+import 'package:ufood_admin/models/category.dart';
+import 'package:ufood_admin/models/product.dart';
 
 class MenuService {
   final ApiClient _api;

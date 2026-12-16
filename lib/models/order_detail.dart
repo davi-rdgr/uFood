@@ -1,8 +1,8 @@
-import 'package:romeu_lanches_admin/models/delivery_type.dart';
-import 'package:romeu_lanches_admin/models/order_address.dart';
-import 'package:romeu_lanches_admin/models/order_item.dart';
-import 'package:romeu_lanches_admin/models/order_status.dart';
-import 'package:romeu_lanches_admin/models/payment_method.dart';
+import 'package:ufood_admin/models/delivery_type.dart';
+import 'package:ufood_admin/models/order_address.dart';
+import 'package:ufood_admin/models/order_item.dart';
+import 'package:ufood_admin/models/order_status.dart';
+import 'package:ufood_admin/models/payment_method.dart';
 
 /// `PedidoResponse` — o pedido completo, de `GET /admin/pedidos/{id}`.
 ///

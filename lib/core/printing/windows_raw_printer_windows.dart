@@ -2,7 +2,7 @@ import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:romeu_lanches_admin/core/printing/printer_exception.dart';
+import 'package:ufood_admin/core/printing/printer_exception.dart';
 import 'package:win32/win32.dart';
 
 /// Manda bytes crus para uma impressora instalada no Windows, via spooler.

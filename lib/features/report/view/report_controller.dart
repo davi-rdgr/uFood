@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:romeu_lanches_admin/core/network/api_exception.dart';
-import 'package:romeu_lanches_admin/features/report/data/report_service.dart';
-import 'package:romeu_lanches_admin/models/daily_report.dart';
-import 'package:romeu_lanches_admin/models/hourly_sales.dart';
-import 'package:romeu_lanches_admin/models/revenue_by_payment.dart';
-import 'package:romeu_lanches_admin/models/sales_day.dart';
+import 'package:ufood_admin/core/network/api_exception.dart';
+import 'package:ufood_admin/features/report/data/report_service.dart';
+import 'package:ufood_admin/models/daily_report.dart';
+import 'package:ufood_admin/models/hourly_sales.dart';
+import 'package:ufood_admin/models/revenue_by_payment.dart';
+import 'package:ufood_admin/models/sales_day.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class ReportController {

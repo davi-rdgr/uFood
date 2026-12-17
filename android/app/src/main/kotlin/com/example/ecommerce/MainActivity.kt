@@ -1,4 +1,4 @@
-package com.example.romeu_lanches_admin
+package com.drs.ufood_admin
 
 import io.flutter.embedding.android.FlutterActivity
 

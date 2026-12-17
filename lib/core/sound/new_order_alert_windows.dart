@@ -20,7 +20,7 @@ class NewOrderAlert {
 
   /// Apelido do dispositivo MCI. Precisa ser único no processo — é por ele
   /// que o `play` sabe o que tocar.
-  static const _alias = 'romeu_alerta_pedido';
+  static const _alias = 'ufood_alerta_pedido';
 
   /// `false` quando o mp3 não pôde ser preparado: [play] cai no beep do
   /// sistema em vez de ficar mandando comando para um alias que não existe.

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="romeu_lanches_admin"
+        android:label="uFood"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

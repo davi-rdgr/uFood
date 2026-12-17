@@ -19,10 +19,11 @@ abstract final class OrderTicket {
     required Order order,
     required OrderDetail detail,
     required PaperWidth paper,
+    String? storeName,
   }) {
     final doc = EscPosDocument(paper);
 
-    _header(doc, order: order, detail: detail);
+    _header(doc, order: order, detail: detail, storeName: storeName);
     _routing(doc, order: order, detail: detail);
     _items(doc, detail.items);
     _totals(doc, detail);
@@ -38,6 +39,7 @@ abstract final class OrderTicket {
     EscPosDocument doc, {
     required Order order,
     required OrderDetail detail,
+    String? storeName,
   }) {
     doc.align(EscPosAlign.center);
 
@@ -47,7 +49,9 @@ abstract final class OrderTicket {
     doc.bold(false);
     doc.size();
 
-    doc.text('ROMEU LANCHES');
+    // Nome da loja logada (vem do backend no login); sem ele, a linha sai.
+    final store = storeName?.trim() ?? '';
+    if (store.isNotEmpty) doc.text(store.toUpperCase());
     doc.text(_dateTime(detail.createdAt));
     doc.align(EscPosAlign.left);
     doc.rule('=');
@@ -63,8 +67,10 @@ abstract final class OrderTicket {
     final isDelivery = detail.deliveryType == DeliveryType.delivery;
 
     doc.bold(true);
-    doc.row(detail.deliveryType.label.toUpperCase(), detail.paymentMethod.label
-        .toUpperCase());
+    doc.row(
+      detail.deliveryType.label.toUpperCase(),
+      detail.paymentMethod.label.toUpperCase(),
+    );
     doc.bold(false);
     doc.text('Cliente: ${order.userName}');
 

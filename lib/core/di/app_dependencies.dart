@@ -42,7 +42,10 @@ class AppDependencies {
     session = AuthSession();
     savedSession = SavedSession();
     apiClient = ApiClient(session);
-    ticketPrinter = TicketPrinter(printerSettings);
+    ticketPrinter = TicketPrinter(
+      printerSettings,
+      storeName: () => session.storeName.value,
+    );
     scaffoldFullDependencies = ScaffoldFullDependencies();
     loginFullDependencies = LoginFullDependencies(
       apiClient,
@@ -94,7 +97,7 @@ class AppDependencies {
   /// **antes** de navegar, senão a tela de login ainda leria o token velho e
   /// mostraria a entrada rápida.
   ///
-  /// [expired] deixa um aviso na tela de login, para o Romeu entender por que
+  /// [expired] deixa um aviso na tela de login, para o lojista entender por que
   /// precisa digitar a senha de novo.
   Future<void> logout({bool expired = false}) async {
     // Sem token o canal só ficaria tentando reconectar e sendo recusado no

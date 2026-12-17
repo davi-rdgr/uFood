@@ -1,4 +1,4 @@
-# Romeu Lanches — API Backend (referência para clientes)
+# uFood — API Backend (referência para clientes)
 
 Backend Spring Boot (Java) da lanchonete. Este documento descreve **todos** os endpoints
 REST, o canal WebSocket, os contratos de dados e as regras de negócio observáveis pelo
@@ -98,9 +98,9 @@ cancelar um pedido PIX não pago (retorna 409). Ele sai desse estado só pelo we
 ### `POST /auth/admin/login`
 ```json
 // request  — LoginAdminRequest
-{ "email": "admin@romeu.com", "senha": "segredo" }
+{ "email": "admin@sualoja.com.br", "senha": "segredo" }
 // 200 — LoginResponse
-{ "token": "eyJhbGciOi...", "nome": "Romeu" }
+{ "token": "eyJhbGciOi...", "nome": "Admin" }
 ```
 Erros: `401 {"error":"Credenciais inválidas"}`.
 

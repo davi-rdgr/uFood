@@ -26,7 +26,7 @@ enum RealtimeStatus {
 ///
 /// O canal é por loja: `/topic/loja/{lojaId}/admin/pedidos`, com o `lojaId`
 /// tirado do token. Token antigo, sem loja, cai no canal legado
-/// `/topic/admin/pedidos`, que o backend só libera para a loja padrão (Romeu).
+/// `/topic/admin/pedidos`, que o backend só libera para a loja padrão (a dos apps antigos).
 /// Assinar o canal errado faz o backend recusar e derrubar a conexão — era
 /// isso que deixava o painel de outra loja preso em "Reconectando".
 ///

@@ -13,7 +13,11 @@ import 'package:ufood_admin/models/order_detail.dart';
 class TicketPrinter {
   final PrinterSettings _settings;
 
-  const TicketPrinter(this._settings);
+  /// Nome da loja logada, lido na hora de imprimir (cabeçalho da comanda).
+  final String? Function() _storeName;
+
+  TicketPrinter(this._settings, {String? Function()? storeName})
+    : _storeName = storeName ?? (() => null);
 
   /// Sai o número de vias configurado em [PrinterSettings.ticketCopies], uma
   /// depois da outra — cada via já termina no corte, então viram tiras
@@ -26,6 +30,7 @@ class TicketPrinter {
       order: order,
       detail: detail,
       paper: _settings.paperWidth.value,
+      storeName: _storeName(),
     );
     final copies = _settings.ticketCopies.value;
     for (var i = 0; i < copies; i++) {

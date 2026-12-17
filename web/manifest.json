@@ -1,6 +1,6 @@
 {
-    "name": "romeu_lanches_admin",
-    "short_name": "romeu_lanches_admin",
+    "name": "uFood",
+    "short_name": "uFood",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

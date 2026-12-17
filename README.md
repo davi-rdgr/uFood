@@ -1,6 +1,6 @@
-# romeu_lanches_admin
+# uFood — painel administrativo
 
-Painel administrativo (desktop) do Romeu Lanches.
+Painel administrativo (desktop) do uFood, da DRS Tecnologia. Pacote Dart `ufood_admin`.
 
 ## Ambientes
 

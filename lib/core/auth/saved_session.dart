@@ -11,7 +11,7 @@ import 'package:ufood_admin/core/auth/token_vault.dart';
 /// no "Sair" ou no primeiro 401.
 ///
 /// Toda falha (box corrompida, cifra que não abre, plataforma sem DPAPI) vira
-/// "não há sessão salva": no pior caso o Romeu digita a senha, o app nunca cai
+/// "não há sessão salva": no pior caso o lojista digita a senha, o app nunca cai
 /// por causa disso.
 class SavedSession {
   static const _boxName = 'session';

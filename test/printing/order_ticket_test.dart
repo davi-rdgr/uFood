@@ -55,17 +55,19 @@ OrderDetail _detail({
   total: 49.80 + deliveryFee,
   note: note,
   createdAt: _createdAt,
-  items: items ?? const [
-    OrderItem(
-      id: '1',
-      name: 'X-Tudo',
-      unitPrice: 20.90,
-      quantity: 2,
-      subtotal: 49.80,
-      note: 'sem cebola',
-      additions: [OrderItemAddition(id: 'a', name: 'Bacon', price: 4.00)],
-    ),
-  ],
+  items:
+      items ??
+      const [
+        OrderItem(
+          id: '1',
+          name: 'X-Tudo',
+          unitPrice: 20.90,
+          quantity: 2,
+          subtotal: 49.80,
+          note: 'sem cebola',
+          additions: [OrderItemAddition(id: 'a', name: 'Bacon', price: 4.00)],
+        ),
+      ],
 );
 
 List<String> _print({
@@ -98,6 +100,40 @@ void main() {
       expect(lines, contains('#1042'));
       expect(lines, contains('25/07/2026 19:42'));
       expect(lines, contains('Cliente: João da Conceição'));
+    });
+
+    test('cabeçalho traz o nome da loja logada, e nenhum se não houver', () {
+      Order order() => _order(
+        payment: PaymentMethod.pix,
+        delivery: DeliveryType.delivery,
+        userName: 'Ana',
+      );
+      OrderDetail detail() => _detail(
+        payment: PaymentMethod.pix,
+        delivery: DeliveryType.delivery,
+        note: null,
+        deliveryFee: 8,
+        items: null,
+      );
+      final comLoja = previewLines(
+        OrderTicket.build(
+          order: order(),
+          detail: detail(),
+          paper: PaperWidth.mm80,
+          storeName: 'Lancheria da Esquina',
+        ),
+      );
+      final semLoja = previewLines(
+        OrderTicket.build(
+          order: order(),
+          detail: detail(),
+          paper: PaperWidth.mm80,
+        ),
+      );
+
+      expect(comLoja.any((l) => l.contains('LANCHERIA DA ESQUINA')), isTrue);
+      expect(semLoja.length, comLoja.length - 1);
+      expect([...comLoja, ...semLoja].any((l) => l.contains('ROMEU')), isFalse);
     });
 
     test('o nome do cliente vem do resumo, não do detalhe', () {

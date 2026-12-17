@@ -54,7 +54,7 @@ Passo a passo para gerar o executável que vai para o cliente:
    ```
 
 3. **Confira antes de entregar:** abra
-   `build\windows\x64\runner\Release\romeu_lanches_admin.exe` e verifique que
+   `build\windows\x64\runner\Release\uFood.exe` e verifique que
    **não aparece nenhuma faixa** (LOCAL/HML) no canto inferior esquerdo, que o
    login funciona e que o painel mostra "Ao vivo".
 4. **Entregue a pasta `Release` inteira**, não só o `.exe`: ele depende das DLLs

@@ -94,7 +94,7 @@ BEGIN
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "uFood" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 DRS Tecnologia. All rights reserved." "\0"
-            VALUE "OriginalFilename", "RomeuLanches.exe" "\0"
+            VALUE "OriginalFilename", "uFood.exe" "\0"
             VALUE "ProductName", "uFood" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

@@ -2,7 +2,7 @@ name: ufood_admin
 description: "Painel administrativo do uFood, da DRS Tecnologia."
 publish_to: "none" 
 
-version: 1.0.0+2
+version: 1.3.0+3
 
 environment:
   sdk: ^3.11.5
